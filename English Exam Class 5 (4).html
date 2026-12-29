@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="lo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>English Exam Class 5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #eef6ff;
+      --paper: #05080f;
+      --card: #101826cc;
+      --blue: #1f7a6b;
+      --red: #ff5d73;
+      --line: #2a3b52;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font: 17px/1.6 "Noto Sans Lao", system-ui, sans-serif;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 80vmax;
+      height: 80vmax;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    body::before {
+      background: radial-gradient(#3fffd0, transparent 65%);
+      left: -35vmax;
+      top: -30vmax;
+    }
+    body::after {
+      background: radial-gradient(#9dff3c, transparent 65%);
+      right: -40vmax;
+      bottom: -40vmax;
+      animation-delay: -6s;
+    }
+    @keyframes drift { to { transform: translate(12vmax, 8vmax) scale(1.2); } }
+    @keyframes up { from { opacity: 0; transform: translateY(30px); } }
+    @keyframes shine { to { background-position: 200% 0; } }
+    @keyframes float { 50% { transform: translateY(-14px) rotate(4deg); } }
+    @keyframes run { to { transform: translateX(-50%); } }
+    @keyframes fall { to { background-position: 0 340px; } }
+    @keyframes grow { from { width: 0; } to { width: 100%; } }
+    @keyframes bye { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 90px 120px, #bfe, transparent),
+        radial-gradient(1px 1px at 160px 70px, #fff, transparent);
+      background-size: 190px 170px;
+      animation: fall 20s linear infinite;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #05080f;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      font: 2rem "Instrument Serif", Georgia, serif;
+      animation: bye .4s 1.8s forwards;
+    }
+    #splash i {
+      display: block;
+      height: 4px;
+      margin-top: 16px;
+      background: linear-gradient(90deg, #3fffd0, #c6ff4a);
+      animation: grow 1.8s forwards;
+    }
+
+    main { max-width: 720px; margin: auto; padding: 16px; padding-bottom: 84px; }
+    h1 {
+      margin: 8px 0;
+      border: 0;
+      font-family: "Instrument Serif", "Noto Sans Lao", Georgia, serif;
+      font-weight: 400;
+      font-size: 2.2rem;
+      animation: up .7s both;
+    }
+    .hero { text-align: center; padding: 20px 0 12px; }
+    .hero h1 {
+      font-size: clamp(3.6rem, 19vw, 7.5rem);
+      line-height: .95;
+      background: linear-gradient(100deg, #fff 30%, #5cffd0 45%, #c6ff4a 55%, #fff 70%) 0 0/200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: up .8s both, shine 4s linear infinite;
+    }
+    .orbs { display: flex; justify-content: center; gap: 18px; margin-top: 12px; }
+    .orbs b {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      color: #06110d;
+      background: linear-gradient(145deg, #c6ff4a, #3fffd0);
+      box-shadow: 0 0 36px #5cffd088;
+      animation: float 3s ease-in-out infinite;
+    }
+    .orbs b:nth-child(2) { animation-delay: -1s; }
+    .orbs b:nth-child(3) { animation-delay: -2s; }
+
+    .tape {
+      overflow: hidden;
+      white-space: nowrap;
+      border-block: 1px solid var(--line);
+      margin: 18px 0;
+      color: #9fb6cc;
+      padding: 6px 0;
+    }
+    .tape div { display: inline-block; animation: run 14s linear infinite; }
+
+    .box, .q {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      margin: 12px 0;
+      backdrop-filter: blur(10px);
+      animation: up .5s both;
+    }
+    .q:focus-within { border-color: #5cffd0; box-shadow: 0 0 24px #5cffd055; }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tts-btn {
+      padding: 3px 9px;
+      font-size: 13px;
+      margin: 0;
+      background: #1e293b;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .draft-banner {
+      background: rgba(31, 122, 107, 0.25);
+      border: 1px solid #5cffd0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin: 4px 0 10px;
+      background: #0a111d;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #5cffd0; }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 9px 18px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--blue);
+      color: #fff;
+      margin: 4px 6px 4px 0;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #5cffd055; }
+    button:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+    button.alt { background: #334155; }
+    button.del { background: var(--red); }
+    button.ok { background: #16a34a; }
+    button.warn { background: #d97706; }
+
+    #bar {
+      position: sticky;
+      top: 0;
+      background: #101826;
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 0 0 12px 12px;
+      z-index: 5;
+    }
+    #warn { color: var(--red); font-weight: 700; min-height: 22px; }
+    .exam { user-select: none; -webkit-user-select: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td, th { border: 1px solid var(--line); padding: 6px; text-align: left; }
+    .scroll { overflow-x: auto; }
+    [hidden] { display: none !important; }
+
+    #prog {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 5px;
+      background: #c6ff4a;
+      z-index: 9;
+      transition: width .3s;
+    }
+    .stats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stats div { flex: 1; min-width: 110px; text-align: center; margin: 0; padding: 12px 8px; }
+    .stats b { display: block; font-size: 1.8rem; color: #c6ff4a; }
+    .sec {
+      --c: #5cffd0;
+      margin: 26px 0 8px;
+      font: 2.1rem "Instrument Serif", "Noto Sans Lao", Georgia, serif;
+      color: var(--c);
+      border-left: 6px solid var(--c);
+      padding-left: 12px;
+    }
+    #nav {
+      position: fixed;
+      left: 8px;
+      right: 8px;
+      bottom: 64px;
+      max-height: 55vh;
+      overflow: auto;
+      z-index: 8;
+      background: #101826;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 6px;
+    }
+    #nav button { margin: 0; padding: 6px 0; background: #2a3b52; }
+    #nav button.done { background: #c6ff4a; color: #06110d; }
+    #navbtn { position: fixed; right: 12px; bottom: 12px; z-index: 9; }
+
+    .cert { text-align: center; border: 6px double #c6ff4a; }
+    .cert .nm { font-size: 2rem; margin: 6px 0; }
+    .badge-pass {
+      display: inline-block; padding: 4px 14px; border-radius: 99px;
+      background: rgba(22, 163, 74, 0.25); border: 1px solid #4ade80; color: #4ade80; font-weight: 700;
+    }
+    .badge-fail {
+      display: inline-block; padding: 4px 14px; border-radius: 99px;
+      background: rgba(220, 38, 38, 0.25); border: 1px solid #f87171; color: #f87171; font-weight: 700;
+    }
+
+    .game-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .game-tabs button.active { background: #c6ff4a; color: #06110d; }
+    .hint-box {
+      background: #0a111d;
+      border: 1px dashed #5cffd0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      color: #c6ff4a;
+      font-size: 15px;
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .choices-grid button {
+      margin: 0;
+      padding: 14px 10px;
+      font-size: 1.2rem;
+      border-radius: 14px;
+      background: #1e293b;
+      border: 1px solid var(--line);
+      color: #eef6ff;
+    }
+    .choices-grid button.right { background: #16a34a; border-color: #4ade80; color: #fff; }
+    .choices-grid button.wrong { background: #dc2626; border-color: #f87171; color: #fff; }
+    .choices-grid button.sel { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    .choices-grid button.matched { background: #14532d; border-color: #4ade80; color: #bbf7d0; opacity: .7; }
+
+    .msg-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0a111d;
+      border: 1px solid var(--line);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .best-pill {
+      display: inline-block;
+      background: rgba(198, 255, 74, 0.14);
+      border: 1px solid #c6ff4a;
+      color: #c6ff4a;
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .review-item {
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: #0a111d;
+      font-size: 15px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      body::before, body::after, .stars, #splash, #nav, #navbtn, button { display: none !important; }
+      .box, .cert, .cert * { background: #fff; color: #000; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div id="splash">Welcome to<br>English Exam<i></i></div>
+  <div id="prog"></div>
+  <main id="app"></main>
+
+  <script>
+    /* ===== ຕັ້ງຄ່າລິ້ງ Google Apps Script Web App ບ່ອນນີ້ ===== */
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxIThXkvPYbZfH7QNp6pCS_Kw9ktbrqVhyBRZdoalFdEpfTTa8Z3KSu3PsXhsqkASx2Jw/exec';
+
+    const $ = s => document.querySelector(s);
+    const app = $('#app');
+    const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const mem = {};
+    const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return mem[k] ?? d; } };
+    const save = (k, v) => {
+      mem[k] = v;
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    };
+    const delKey = k => { delete mem[k]; try { localStorage.removeItem(k); } catch {} };
+
+    /* ຕົວຊ່ວຍ: ສຸ່ມລຳດັບ (Fisher-Yates) */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Text-to-Speech (ຟັງສຽງພາສາອັງກິດ ພ້ອມລະບົບສຳຮອງ) */
+    function speak(text) {
+      const clean = String(text || '')
+        .replace(/^\(.+?\)\s*/, '')
+        .replace(/_{2,}/g, 'blank')
+        .replace(/[“”"'()]/g, '')
+        .trim();
+      if (!clean) return;
+
+      const tryTTS = () => {
+        if (!('speechSynthesis' in window)) return false;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'en-US';
+          u.rate = 0.88;
+          u.volume = 1;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const enVoice = voices.find(v => /^en[-_]/i.test(v.lang));
+          if (enVoice) u.voice = enVoice;
+          setTimeout(() => {
+            try { window.speechSynthesis.speak(u); } catch {}
+          }, 80);
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      const ok = tryTTS();
+      if (!ok) {
+        try {
+          const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + encodeURIComponent(clean);
+          const audio = new Audio(url);
+          audio.play().catch(() => {});
+        } catch {}
+      }
+    }
+
+    /* ສົ່ງຄະແນນເຂົ້າ Google Sheets */
+    async function sendToSheet(record) {
+      if (!SHEET_URL) return false;
+      try {
+        await fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record)
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    /* ຄຳສັບຫຼັກສຳລັບບົດຮຽນ, ຝຶກຟັງ ແລະ ເກມຈັບຄູ່ */
+    const VOCAB = [
+      ['ແມວ', 'cat'], ['ໝາ', 'dog'], ['ປຶ້ມ', 'book'], ['ນ້ຳ', 'water'],
+      ['ເຂົ້າ', 'rice'], ['ນົມ', 'milk'], ['ໄຂ່', 'egg'], ['ໂຮງຮຽນ', 'school'],
+      ['ຄູ', 'teacher'], ['ເຮືອນ', 'house'], ['ປາ', 'fish'], ['ນົກ', 'bird'],
+      ['ຕັ່ງ', 'chair'], ['ໂຕະ', 'table'], ['ສໍ', 'pencil'], ['ແມ່', 'mother'],
+      ['ພໍ່', 'father'], ['ແດງ', 'red']
+    ];
+
+    /* ຄັງຂໍ້ສອບເລີ່ມຕົ້ນ 100 ຂໍ້ຕໍ່ຊຸດ */
+    function makeSet(o) {
+      const C = 'apple,banana,egg,orange,book,pen,dog,cat,chair,umbrella,ant'.split(',');
+      const U = 'water,milk,rice,sugar,money,bread,juice,oil,salt,soup,tea'.split(',');
+      const pl = w => w + 's';
+      const art = w => /^[aeiou]/.test(w) ? 'an' : 'a';
+      const r = i => (i + o * 3) % 11;
+      const q = [];
+      for (let i = 0; i < 22; i++) {
+        const n = i % 2 ? U[r(i)] : pl(C[r(i)]);
+        q.push([
+          [`(some/any) I have ___ ${n}.`, 'some'],
+          [`(some/any) I don't have ___ ${n}.`, 'any']
+        ][(i >> 1) % 2]);
+      }
+      for (let i = 0; i < 22; i++) {
+        q.push(i < 11
+          ? [`(much/many) How ___ ${pl(C[r(i)])} do you have?`, 'many']
+          : [`(much/many) How ___ ${U[r(i)]} do you need?`, 'much']);
+      }
+      for (let i = 0; i < 22; i++) {
+        const a = C[r(i)], b = C[r(i + 4)];
+        q.push(i < 8
+          ? [`(a/an) This is ___ ${a}.`, art(a)]
+          : i < 16
+            ? [`(a/an) I see ___ ${a} and ___ ${b}.`, art(a) + ' / ' + art(b)]
+            : [`(a/an/the) I have ${art(a)} ${a}. ___ ${a} is new.`, 'the']);
+      }
+      for (let i = 0; i < 22; i++) {
+        q.push(i < 11
+          ? [`(a few/a little) There are ___ ${pl(C[r(i)])}.`, 'a few']
+          : [`(a few/a little) There is ___ ${U[r(i)]}.`, 'a little']);
+      }
+      for (let i = 0; i < 12; i++) {
+        const [l, e] = VOCAB[(i + o * 6) % VOCAB.length];
+        q.push([`ຄຳສັບພາສາອັງກິດຂອງຄຳວ່າ “${l}” ແມ່ນ`, e]);
+      }
+      return q;
+    }
+
+    const defaults = () => ({ A: makeSet(0), B: makeSet(1), C: makeSet(2) });
+    let bank = load('exam_bank_v8', null);
+    if (!bank?.A?.every?.(Array.isArray)) bank = defaults();
+    let cfg = { min: 90, pass: 'asyvang777', show: true, max: 3, passScore: 50, ...load('exam_cfg_v7', {}) };
+    const results = () => { const r = load('exam_res_v8', []); return Array.isArray(r) ? r : []; };
+    let best = { math: 0, practice: 0, listen: 0, ...load('exam_best_v1', {}) };
+    const saveBest = () => save('exam_best_v1', best);
+
+    /* ເກັບຂໍ້ທີ່ເຄີຍຜິດ (ສຳລັບ "ຝຶກຂໍ້ທີ່ເຄີຍຜິດ") */
+    const WRONG_KEY = 'exam_wrong_v1';
+    const getWrongs = () => { const w = load(WRONG_KEY, []); return Array.isArray(w) ? w : []; };
+    function addWrong(qText, ans) {
+      const list = getWrongs();
+      if (!list.some(x => x.q === qText)) {
+        list.push({ q: qText, ans });
+        save(WRONG_KEY, list.slice(-60));
+      }
+    }
+    function removeWrong(qText) {
+      save(WRONG_KEY, getWrongs().filter(x => x.q !== qText));
+    }
+
+    /* ຄຳນວນເກຣດ */
+    function getGrade(pct) {
+      if (pct >= 80) return 'A';
+      if (pct >= 70) return 'B';
+      if (pct >= 60) return 'C';
+      if (pct >= 50) return 'D';
+      return 'F';
+    }
+
+    /* ຈັດໝວດ + ສຸ່ມລຳດັບຂໍ້ໃນແຕ່ລະໝວດ */
+    function groupName(qText) {
+      return (qText.match(/^\((.+?)\)/) || [, 'vocabulary'])[1].replace('a/an/the', 'a/an');
+    }
+    function shuffleByCategory(rawQs) {
+      const groups = new Map();
+      rawQs.forEach(q => {
+        const g = groupName(q[0]);
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(q);
+      });
+      const out = [];
+      groups.forEach(list => out.push(...shuffle(list)));
+      return out;
+    }
+
+    /* Auto-save Draft */
+    const DRAFT_KEY = 'exam_draft_v1';
+    function saveDraft() {
+      if (!ex) return;
+      const ans = [...document.querySelectorAll('.an')].map(i => i.value);
+      save(DRAFT_KEY, { name: ex.name, room: ex.room, set: ex.set, qs: ex.qs, ans, end: ex.end, sw: ex.sw });
+    }
+    function clearDraft() { delKey(DRAFT_KEY); }
+
+    let ex = null;
+    let submitting = false;
+    const clearNav = () => ['#nav', '#navbtn'].forEach(i => $(i)?.remove());
+
+    /* ໜ້າຫຼັກ */
+    function home() {
+      ex = null;
+      submitting = false;
+      clearNav();
+      app.className = '';
+      const d = [[bank.A.length, 'ຂໍ້ (SET A)'], [cfg.min, 'ນາທີ'], [3, 'ຊຸດ']];
+      const draft = load(DRAFT_KEY, null);
+      const draftHtml = draft && draft.name && draft.set
+        ? `<div class="draft-banner">
+             <b>ພົບຂໍ້ສອບທີ່ເຮັດຄ້າງໄວ້:</b> ${esc(draft.name)} (SET ${esc(draft.set)})<br>
+             <button class="ok" onclick="resumeDraft()">ເຮັດຕໍ່ຈາກເດີມ</button>
+             <button class="del" onclick="if(confirm('ຕ້ອງການລຶບສະບັບຮ່າງບໍ່?')){clearDraft();home();}">ລຶບສະບັບຮ່າງ</button>
+           </div>`
+        : '';
+
+      app.innerHTML = `
+        <div class="hero">
+          <h1>English<br>Exam</h1>
+          <p>ຫ້ອງ 5</p>
+          <div class="orbs" aria-hidden="true"><b>A</b><b>B</b><b>C</b></div>
+        </div>
+        <div class="tape" aria-hidden="true">
+          <div>
+            <span>some / any &nbsp;✦&nbsp; much / many &nbsp;✦&nbsp; a / an / the &nbsp;✦&nbsp; vocabulary &nbsp;✦&nbsp; </span>
+            <span>some / any &nbsp;✦&nbsp; much / many &nbsp;✦&nbsp; a / an / the &nbsp;✦&nbsp; vocabulary &nbsp;✦&nbsp; </span>
+            <span>some / any &nbsp;✦&nbsp; much / many &nbsp;✦&nbsp; a / an / the &nbsp;✦&nbsp; vocabulary &nbsp;✦&nbsp; </span>
+            <span>some / any &nbsp;✦&nbsp; much / many &nbsp;✦&nbsp; a / an / the &nbsp;✦&nbsp; vocabulary &nbsp;✦&nbsp; </span>
+          </div>
+        </div>
+        <div class="stats">${d.map(x => `<div class="box"><b data-n="${x[0]}">0</b>${x[1]}</div>`).join('')}</div>
+        ${draftHtml}
+        <div class="box">
+          <label>ຊື່ ແລະ ນາມສະກຸນ<input id="nm" placeholder="ພິມຊື່ຂອງເຈົ້າ"></label>
+          <label>ຫ້ອງຮຽນ<input id="rm" value="5"></label>
+          <label>ຊຸດຂໍ້ສອບ
+            <select id="st">
+              <option value="A">SET A</option>
+              <option value="B">SET B</option>
+              <option value="C">SET C</option>
+            </select>
+          </label>
+          <p id="homeMsg" class="msg-box" hidden></p>
+          <button onclick="start()">ເລີ່ມເຮັດຂໍ້ສອບ</button>
+        </div>
+        <button class="ok" onclick="games()">ເກມຝຶກສະໝອງ</button>
+        <button class="warn" onclick="practice()">ເສັງທົດລອງ</button>
+        <button class="alt" onclick="lesson()">ບົດຮຽນຫຍໍ້</button>
+        <button class="alt" onclick="listenPractice()">ຝຶກຟັງ</button>
+        <button class="alt" onclick="matchGame()">ຈັບຄູ່ຄຳສັບ</button>
+        <button class="alt" onclick="wrongReview()">ຝຶກຂໍ້ທີ່ຜິດ (${getWrongs().length})</button>
+        <button class="alt" onclick="check()">ກວດສອບຄະແນນ</button>
+        <button class="alt" onclick="login()">ແອັດມິນ</button>`;
+      let k = 0;
+      const t = setInterval(() => {
+        k++;
+        document.querySelectorAll('[data-n]').forEach(b => {
+          b.textContent = Math.round(b.dataset.n * k / 25);
+        });
+        if (k >= 25) clearInterval(t);
+      }, 35);
+    }
+
+    function resumeDraft() {
+      const draft = load(DRAFT_KEY, null);
+      if (!draft) return home();
+      start(draft);
+    }
+
+    /* ເລີ່ມສອບ */
+    function start(draft) {
+      const name = draft ? draft.name : $('#nm').value.trim();
+      if (!name) {
+        const m = $('#homeMsg');
+        m.hidden = false;
+        m.textContent = 'ກະລຸນາພິມຊື່ ແລະ ນາມສະກຸນກ່ອນ';
+        return;
+      }
+      const set = draft ? draft.set : $('#st').value;
+      const room = draft ? draft.room : ($('#rm').value.trim() || '5');
+      const rawQs = bank[set];
+      if (!rawQs || !rawQs.length) return;
+      const qs = (draft && Array.isArray(draft.qs) && draft.qs.length) ? draft.qs : shuffleByCategory(rawQs);
+      submitting = false;
+      const end = (draft && draft.end > Date.now()) ? draft.end : Date.now() + cfg.min * 60000;
+      ex = { name, room, set, qs, sw: draft ? (draft.sw || 0) : 0, last: 0, end };
+      app.className = 'exam';
+      app.innerHTML = `
+        <div id="bar"><b id="tm"></b><span>SET ${set}</span></div>
+        <p id="warn" role="alert">${ex.sw ? `ເຈົ້າອອກຈາກໜ້າສອບ ${ex.sw} ຄັ້ງ (ອະນຸຍາດ ${cfg.max} ຄັ້ງ)` : ''}</p>
+        <p>ພິມຄຳຕອບພາສາອັງກິດ (ຖ້າມີ 2 ຊ່ອງວ່າງໃຫ້ຂັ້ນດ້ວຍ /) · ສຸ່ມລຳດັບຕາມໝວດ · ບັນທຶກອັດຕະໂນມັດ</p>
+        ${qs.map((q, i) => `
+          <div class="q">
+            <div class="q-head">
+              <div>${i + 1}. ${esc(q[0])}</div>
+              <button type="button" class="tts-btn" title="ຟັງສຽງ" onclick="speak(ex.qs[${i}][0].includes('ຄຳສັບ')?ex.qs[${i}][1]:ex.qs[${i}][0])">🔊</button>
+            </div>
+            <input class="an" autocomplete="off" autocapitalize="off" spellcheck="false" value="${draft && draft.ans && draft.ans[i] ? esc(draft.ans[i]) : ''}">
+          </div>`).join('')}
+        <button class="ok" onclick="askSubmit()">ສົ່ງຂໍ້ສອບ</button>`;
+
+      // ແຍກຫົວຂໍ້ສະເພາະຕອນປ່ຽນໝວດ
+      const qEls = [...document.querySelectorAll('.q')];
+      const col = ['#5cffd0', '#c6ff4a', '#ffb347', '#ff7ab8', '#7ab8ff'];
+      let prev = null, cIdx = 0;
+      ex.qs.forEach((q, i) => {
+        const nm = groupName(q[0]);
+        if (nm !== prev) {
+          prev = nm;
+          const h = document.createElement('h2');
+          h.className = 'sec';
+          h.textContent = nm;
+          h.style.setProperty('--c', col[cIdx++ % col.length]);
+          qEls[i].before(h);
+        }
+      });
+
+      // ເມນູເລກຂໍ້ + auto-save
+      const nav = Object.assign(document.createElement('div'), { id: 'nav', hidden: true });
+      const inp = [...document.querySelectorAll('.an')];
+      inp.forEach((a, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.classList.toggle('done', !!a.value.trim());
+        b.onclick = () => {
+          nav.hidden = true;
+          a.focus({ preventScroll: true });
+          qEls[i].scrollIntoView({ block: 'center' });
+        };
+        nav.append(b);
+        a.addEventListener('input', () => {
+          b.classList.toggle('done', !!a.value.trim());
+          saveDraft();
+        });
+      });
+      const open = Object.assign(document.createElement('button'), {
+        id: 'navbtn',
+        textContent: 'ເລກຂໍ້',
+        onclick: () => nav.hidden = !nav.hidden
+      });
+      document.body.append(nav, open);
+
+      saveDraft();
+      ex.t = setInterval(tick, 500);
+      tick();
+      upd();
+      scrollTo(0, 0);
+    }
+
+    function askSubmit() {
+      if (!ex) return;
+      const inp = [...document.querySelectorAll('.an')];
+      const blankCount = inp.filter(i => !i.value.trim()).length;
+      const msg = blankCount > 0
+        ? `ຍັງມີ ${blankCount} ຂໍ້ທີ່ຍັງບໍ່ໄດ້ຕອບ! ຕ້ອງການສົ່ງຂໍ້ສອບເລີຍບໍ່?`
+        : 'ຕອບຄົບທຸກຂໍ້ແລ້ວ! ຢືນຢັນສົ່ງຂໍ້ສອບບໍ່?';
+      submitting = true;
+      const ok = confirm(msg);
+      if (ok) submit();
+      else setTimeout(() => { submitting = false; }, 600);
+    }
+
+    function tick() {
+      if (!ex) return;
+      const s = Math.max(0, Math.ceil((ex.end - Date.now()) / 1000));
+      $('#tm').textContent = `ເຫຼືອເວລາ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      if (!s) submit();
+    }
+
+    const norm = s => String(s).toLowerCase().split('/').map(p => p.replace(/[.,!?;:'"’“”()-]/g, '').replace(/\s+/g, ' ').trim()).join('/');
+
+    function submit() {
+      if (!ex) return;
+      clearInterval(ex.t);
+      const inp = [...document.querySelectorAll('.an')];
+      const wrongItems = [];
+      const score = ex.qs.filter((q, i) => {
+        const userAns = inp[i]?.value || '';
+        const ok = norm(userAns) === norm(q[1]);
+        if (!ok) {
+          wrongItems.push({ q: q[0], yours: userAns || '(ບໍ່ໄດ້ຕອບ)', ans: q[1] });
+          addWrong(q[0], q[1]);
+        }
+        return ok;
+      }).length;
+      const total = ex.qs.length;
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      const grade = getGrade(pct);
+      const pass = pct >= (Number(cfg.passScore) || 50);
+
+      const all = results();
+      let code;
+      do { code = 'EXAM-' + Math.floor(1000 + Math.random() * 9000); } while (all.some(r => r.code === code));
+      const r = {
+        code, name: ex.name, room: ex.room, set: ex.set,
+        score, total, pct, grade, pass,
+        sw: ex.sw,
+        wrongQs: wrongItems.map(x => x.q),
+        time: new Date().toLocaleString()
+      };
+      save('exam_res_v8', [...all, r]);
+      sendToSheet(r);
+      clearDraft();
+      ex = null;
+      submitting = false;
+      clearNav();
+      app.className = '';
+      scrollTo(0, 0);
+
+      const reviewHtml = (cfg.show && wrongItems.length)
+        ? `<div class="box">
+             <h3 style="margin-top:0">ທົບທວນຂໍ້ທີ່ຜິດ (${wrongItems.length} ຂໍ້)</h3>
+             ${wrongItems.slice(0, 30).map((x, idx) => `
+               <div class="review-item">
+                 <div><b>${idx + 1}.</b> ${esc(x.q)}</div>
+                 <div style="color:#f87171">ຕອບຂອງເຈົ້າ: ${esc(x.yours)}</div>
+                 <div style="color:#4ade80">ຄຳຕອບທີ່ຖືກ: ${esc(x.ans)}</div>
+               </div>`).join('')}
+           </div>`
+        : '';
+
+      app.innerHTML = `
+        <h1>ສົ່ງຂໍ້ສອບແລ້ວ</h1>
+        <div class="box cert">
+          <h1>ໃບຢືນຢັນການສອບ</h1>
+          <div class="nm">${esc(r.name)}</div>
+          <p>ລະຫັດອ້າງອີງ</p>
+          <h2>${code}</h2>
+          ຫ້ອງ ${esc(r.room)} · SET ${r.set}<br>${r.time}
+          ${cfg.show
+            ? `<h2>ຄະແນນ ${score}/${total} (${pct}%)</h2>
+               <p>ເກຣດ: <b>${grade}</b> &nbsp; <span class="${pass ? 'badge-pass' : 'badge-fail'}">${pass ? 'ຜ່ານ' : 'ບໍ່ຜ່ານ'}</span></p>`
+            : '<p>ລໍຖ້າຄູປະກາດຄະແນນ</p>'}
+          ${SHEET_URL ? '<p style="font-size:13px;color:#9fb6cc">ສົ່ງຂໍ້ມູນໄປ Google Sheets ແລ້ວ</p>' : ''}
+        </div>
+        <button onclick="print()">ພິມໃບຢືນຢັນ</button>
+        <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>
+        ${reviewHtml}`;
+    }
+
+    function leave() {
+      if (!ex || submitting || Date.now() - ex.last < 1200) return;
+      ex.last = Date.now();
+      ex.sw++;
+      saveDraft();
+      const w = $('#warn');
+      if (w) w.textContent = `ເຈົ້າອອກຈາກໜ້າສອບ ${ex.sw} ຄັ້ງ (ອະນຸຍາດ ${cfg.max} ຄັ້ງ)`;
+      if (cfg.max > 0 && ex.sw > cfg.max) submit();
+    }
+
+    document.addEventListener('visibilitychange', () => document.hidden && leave());
+    addEventListener('blur', leave);
+    ['copy', 'cut', 'paste', 'contextmenu'].forEach(e => document.addEventListener(e, v => ex && v.preventDefault()));
+    addEventListener('beforeunload', e => { if (ex) { e.preventDefault(); e.returnValue = ''; } });
+
+    /* ບົດຮຽນຫຍໍ້ */
+    function lesson() {
+      clearNav();
+      app.className = '';
+      app.innerHTML = `
+        <h1>ບົດຮຽນຫຍໍ້</h1>
+        <div class="box">
+          <h3 style="margin-top:0;color:#5cffd0">1. some / any</h3>
+          <p>• <b>some</b>: ໃຊ້ໃນປະໂຫຍກບອກເລົ່າ ຫຼື ຄຳຖາມຂໍ/ສະເໜີ (<i>I have some water.</i>)</p>
+          <p>• <b>any</b>: ໃຊ້ໃນປະໂຫຍກປະຕິເສດ ແລະ ຄຳຖາມທົ່ວໄປ (<i>I don't have any apples.</i>)</p>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:#c6ff4a">2. much / many</h3>
+          <p>• <b>many</b>: ໃຊ້ກັບນາມນັບໄດ້ພະຫູພົດ (<i>How many books?</i>)</p>
+          <p>• <b>much</b>: ໃຊ້ກັບນາມນັບບໍ່ໄດ້ (<i>How much water?</i>)</p>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:#ffb347">3. a / an / the</h3>
+          <p>• <b>a</b>: ນຳໜ້າພະຍັນຊະນະ (<i>a dog, a book</i>)</p>
+          <p>• <b>an</b>: ນຳໜ້າສະຫຼະ a, e, i, o, u (<i>an apple, an egg</i>)</p>
+          <p>• <b>the</b>: ໃຊ້ເວົ້າຊ້ຳ ຫຼື ເຈາະຈົງ (<i>I have a cat. The cat is cute.</i>)</p>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:#ff7ab8">4. a few / a little</h3>
+          <p>• <b>a few</b>: ເລັກນ້ອຍ (ນາມນັບໄດ້ — <i>a few pens</i>)</p>
+          <p>• <b>a little</b>: ເລັກນ້ອຍ (ນາມນັບບໍ່ໄດ້ — <i>a little milk</i>)</p>
+        </div>
+        <button class="warn" onclick="practice()">ໄປເສັງທົດລອງ</button>
+        <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>`;
+    }
+
+    /* ຝຶກຟັງ (Listening Practice) */
+    let lState = { score: 0, target: null, opts: [], done: false };
+    function listenPractice() {
+      clearNav();
+      app.className = '';
+      lState.score = 0;
+      nextListen();
+    }
+    function nextListen() {
+      const pool = shuffle(VOCAB);
+      const t = pool[0];
+      lState.target = t;
+      lState.opts = shuffle(pool.slice(0, 4));
+      lState.done = false;
+      app.innerHTML = `
+        <h1>ຝຶກຟັງ <span class="best-pill">ສູງສຸດ: ${best.listen}</span></h1>
+        <div class="box">
+          <p>ຄະແນນ: <b>${lState.score}</b> · ກົດປຸ່ມລຳໂພງແລ້ວເລືອກຄຳແປພາສາລາວ</p>
+          <div style="text-align:center;margin:16px 0">
+            <button class="ok" style="font-size:1.3rem;padding:14px 28px" onclick="speak('${t[1]}')">🔊 ຟັງຄຳສັບ</button>
+          </div>
+          <div class="choices-grid">
+            ${lState.opts.map(o => `<button onclick="pickListen(this,'${o[1]}')">${esc(o[0])}</button>`).join('')}
+          </div>
+          <p id="lsMsg" class="msg-box"></p>
+          <button class="alt" onclick="nextListen()">ຂໍ້ຕໍ່ໄປ</button>
+          <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>
+        </div>`;
+    }
+    function pickListen(btn, eng) {
+      if (lState.done) return;
+      if (eng === lState.target[1]) {
+        lState.done = true;
+        btn.classList.add('right');
+        lState.score++;
+        if (lState.score > best.listen) { best.listen = lState.score; saveBest(); }
+        $('#lsMsg').textContent = `🎉 ຖືກຕ້ອງ! "${lState.target[1]}" = ${lState.target[0]}`;
+        setTimeout(nextListen, 850);
+      } else {
+        btn.classList.add('wrong');
+        $('#lsMsg').textContent = '❌ ຍັງບໍ່ຖືກ ລອງຟັງອີກຄັ້ງ';
+      }
+    }
+
+    /* ເກມຈັບຄູ່ຄຳສັບ */
+    let mtState = { pairs: [], selL: null, selE: null, matched: 0 };
+    function matchGame() {
+      clearNav();
+      app.className = '';
+      mtState.pairs = shuffle(VOCAB).slice(0, 6);
+      mtState.selL = null;
+      mtState.selE = null;
+      mtState.matched = 0;
+      const lefts = shuffle(mtState.pairs.map((p, i) => ({ txt: p[0], id: i })));
+      const rights = shuffle(mtState.pairs.map((p, i) => ({ txt: p[1], id: i })));
+      app.innerHTML = `
+        <h1>ເກມຈັບຄູ່ຄຳສັບ</h1>
+        <div class="box">
+          <p id="mtInfo">ຈັບຄູ່ໄດ້: <b>0 / ${mtState.pairs.length}</b></p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div id="mtLeft" class="choices-grid" style="grid-template-columns:1fr">
+              ${lefts.map(x => `<button data-side="L" data-id="${x.id}" onclick="pickMatch(this)">${esc(x.txt)}</button>`).join('')}
+            </div>
+            <div id="mtRight" class="choices-grid" style="grid-template-columns:1fr">
+              ${rights.map(x => `<button data-side="E" data-id="${x.id}" onclick="pickMatch(this)">${esc(x.txt)}</button>`).join('')}
+            </div>
+          </div>
+          <p id="mtMsg" class="msg-box"></p>
+          <button class="ok" onclick="matchGame()">ເລີ່ມໃໝ່</button>
+          <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>
+        </div>`;
+    }
+    function pickMatch(btn) {
+      if (btn.classList.contains('matched')) return;
+      const side = btn.dataset.side;
+      if (side === 'L') {
+        document.querySelectorAll('#mtLeft button').forEach(b => b.classList.remove('sel'));
+        mtState.selL = btn;
+      } else {
+        document.querySelectorAll('#mtRight button').forEach(b => b.classList.remove('sel'));
+        mtState.selE = btn;
+        speak(btn.textContent);
+      }
+      btn.classList.add('sel');
+      if (mtState.selL && mtState.selE) {
+        const a = mtState.selL, b = mtState.selE;
+        mtState.selL = null; mtState.selE = null;
+        if (a.dataset.id === b.dataset.id) {
+          a.classList.remove('sel'); b.classList.remove('sel');
+          a.classList.add('matched'); b.classList.add('matched');
+          mtState.matched++;
+          $('#mtInfo').innerHTML = `ຈັບຄູ່ໄດ້: <b>${mtState.matched} / ${mtState.pairs.length}</b>`;
+          $('#mtMsg').textContent = mtState.matched === mtState.pairs.length ? '🎉 ຄົບທຸກຄູ່ແລ້ວ! ເກັ່ງຫຼາຍ!' : '✅ ຖືກຕ້ອງ!';
+        } else {
+          a.classList.add('wrong'); b.classList.add('wrong');
+          $('#mtMsg').textContent = '❌ ບໍ່ກົງກັນ ລອງໃໝ່';
+          setTimeout(() => { a.classList.remove('sel', 'wrong'); b.classList.remove('sel', 'wrong'); }, 450);
+        }
+      }
+    }
+
+    /* ຝຶກຂໍ້ທີ່ເຄີຍຜິດ */
+    let wState = { list: [], idx: 0 };
+    function wrongReview() {
+      clearNav();
+      app.className = '';
+      wState.list = getWrongs();
+      wState.idx = 0;
+      if (!wState.list.length) {
+        app.innerHTML = `<h1>ຝຶກຂໍ້ທີ່ເຄີຍຜິດ</h1><div class="box"><p>ຍັງບໍ່ມີຂໍ້ທີ່ເຄີຍຜິດ ເກັ່ງຫຼາຍ! 🎉</p></div><button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>`;
+        return;
+      }
+      renderWrong();
+    }
+    function renderWrong() {
+      if (wState.idx >= wState.list.length) {
+        app.innerHTML = `<h1>ທົບທວນສຳເລັດ</h1><div class="box"><p>ທົບທວນຄົບແລ້ວ!</p></div><button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>`;
+        return;
+      }
+      const item = wState.list[wState.idx];
+      app.innerHTML = `
+        <h1>ຝຶກຂໍ້ທີ່ເຄີຍຜິດ</h1>
+        <div class="box">
+          <p>ຂໍ້ ${wState.idx + 1} / ${wState.list.length}</p>
+          <div class="q-head">
+            <div style="font-size:1.3rem">${esc(item.q)}</div>
+            <button type="button" class="tts-btn" onclick="speak('${esc(item.ans)}')">🔊</button>
+          </div>
+          <input id="wIn" placeholder="ພິມຄຳຕອບ">
+          <p id="wMsg" class="msg-box"></p>
+          <button class="ok" onclick="checkWrong()">ກວດຄຳຕອບ</button>
+          <button class="warn" onclick="document.getElementById('wMsg').textContent='ສະເລ່ຍ: '+wState.list[wState.idx].ans">ເບິ່ງສະເລ່ຍ</button>
+          <button class="alt" onclick="wState.idx++;renderWrong()">ຂໍ້ຕໍ່ໄປ</button>
+          <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>
+        </div>`;
+    }
+    function checkWrong() {
+      const item = wState.list[wState.idx];
+      const v = norm($('#wIn').value);
+      if (v === norm(item.ans)) {
+        removeWrong(item.q);
+        $('#wMsg').textContent = '🎉 ຖືກຕ້ອງ! ລຶບອອກຈາກລາຍການຂໍ້ຜິດແລ້ວ';
+        setTimeout(() => { wState.idx++; renderWrong(); }, 700);
+      } else {
+        $('#wMsg').textContent = `❌ ຍັງບໍ່ຖືກ ລອງໃໝ່ອີກຄັ້ງ`;
+      }
+    }
+
+    /* ກວດສອບຄະແນນ */
+    function check() {
+      clearNav();
+      app.innerHTML = `
+        <h1>ກວດສອບຄະແນນ</h1>
+        <div class="box">
+          <input id="c" placeholder="EXAM-XXXX">
+          <input id="n" placeholder="ຊື່ ແລະ ນາມສະກຸນ">
+          <button onclick="find()">ຄົ້ນຫາ</button>
+          <p id="out" class="msg-box"></p>
+        </div>
+        <button class="alt" onclick="home()">ກັບຄືນ</button>`;
+    }
+
+    function find() {
+      const code = $('#c').value.trim().toUpperCase();
+      const name = $('#n').value.trim();
+      const r = results().find(r => r.code === code && (!name || r.name === name));
+      $('#out').textContent = !r
+        ? 'ບໍ່ພົບຜົນສອບ ກະລຸນາກວດລະຫັດ ແລະ ຊື່ອີກຄັ້ງ'
+        : cfg.show
+          ? `${r.name} (SET ${r.set}) — ຄະແນນ ${r.score}/${r.total} (${r.grade || getGrade(Math.round(r.score / r.total * 100))})`
+          : 'ສົ່ງແລ້ວ ລໍຖ້າຄູປະກາດຄະແນນ';
+    }
+
+    /* ເກມຝຶກສະໝອງ */
+    let gState = { tab: 'guess', target: 0, tries: 5, hints: 0, over: false, mathScore: 0, mQ: null, mHints: 0, mDone: false };
+
+    function games() {
+      clearNav();
+      app.className = '';
+      app.innerHTML = `
+        <h1>ເກມຝຶກສະໝອງ</h1>
+        <div class="game-tabs">
+          <button id="gtGuess" class="${gState.tab === 'guess' ? 'active' : 'alt'}" onclick="switchGame('guess')">ທາຍເລກ 1–100</button>
+          <button id="gtMath" class="${gState.tab === 'math' ? 'active' : 'alt'}" onclick="switchGame('math')">ຄິດເລກໄວ</button>
+          <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>
+        </div>
+        <div id="gameBody" class="box"></div>`;
+      gState.tab === 'guess' ? initGuess() : initMath();
+    }
+
+    function switchGame(t) { gState.tab = t; games(); }
+
+    function initGuess() {
+      gState.target = Math.floor(Math.random() * 100) + 1;
+      gState.tries = 5;
+      gState.hints = 0;
+      gState.over = false;
+      $('#gameBody').innerHTML = `
+        <h2 style="margin-top:0">ທາຍເລກ 1–100</h2>
+        <p id="gTries">ໂອກາດທີ່ເຫຼືອ: <b>5</b> ຄັ້ງ · ຄຳບ່າຍ: <b>0/3</b></p>
+        <input id="gIn" type="number" min="1" max="100" placeholder="ພິມຕົວເລກ 1 - 100">
+        <div>
+          <button onclick="guessNum()">ທາຍເລກ</button>
+          <button class="warn" onclick="guessHint()">ຂໍຄຳບ່າຍ (3 ຄັ້ງ)</button>
+          <button class="alt" onclick="initGuess()">ເລີ່ມໃໝ່</button>
+        </div>
+        <div id="gHint" class="hint-box" hidden></div>
+        <p id="gMsg" class="msg-box"></p>`;
+    }
+
+    function guessNum() {
+      if (gState.over) return;
+      const v = Number($('#gIn').value);
+      if (!v || v < 1 || v > 100) { $('#gMsg').textContent = 'ກະລຸນາໃສ່ເລກລະຫວ່າງ 1 ເຖິງ 100'; return; }
+      gState.tries--;
+      if (v === gState.target) {
+        gState.over = true;
+        $('#gMsg').textContent = `🎉 ຖືກຕ້ອງແລ້ວ! ຄຳຕອບແມ່ນ ${gState.target}`;
+      } else if (gState.tries <= 0) {
+        gState.over = true;
+        $('#gMsg').textContent = `😢 ໝົດໂອກາດແລ້ວ! ຄຳຕອບທີ່ຖືກແມ່ນ ${gState.target}`;
+      } else {
+        $('#gMsg').textContent = v < gState.target ? '⬆️ ໜ້ອຍໄປ! ລອງເລກທີ່ຫຼາຍກວ່ານີ້' : '⬇️ ຫຼາຍໄປ! ລອງເລກທີ່ໜ້ອຍກວ່ານີ້';
+      }
+      $('#gTries').innerHTML = `ໂອກາດທີ່ເຫຼືອ: <b>${gState.tries}</b> ຄັ້ງ · ຄຳບ່າຍ: <b>${gState.hints}/3</b>`;
+    }
+
+    function guessHint() {
+      if (gState.over || gState.hints >= 3) return;
+      gState.hints++;
+      const t = gState.target;
+      const box = $('#gHint');
+      box.hidden = false;
+      if (gState.hints === 1) {
+        box.textContent = `ຄຳບ່າຍ 1/3: ເປັນເລກ ${t % 2 === 0 ? 'ຄູ່' : 'ຄີກ'}`;
+      } else if (gState.hints === 2) {
+        const lo = Math.max(1, t - 10), hi = Math.min(100, t + 10);
+        box.textContent = `ຄຳບ່າຍ 2/3: ຢູ່ລະຫວ່າງ ${lo} ເຖິງ ${hi}`;
+      } else {
+        gState.over = true;
+        box.textContent = `ຄຳບ່າຍ 3/3 (ສະເລ່ຍ): ຄຳຕອບແມ່ນ ${t}`;
+      }
+      $('#gTries').innerHTML = `ໂອກາດທີ່ເຫຼືອ: <b>${gState.tries}</b> ຄັ້ງ · ຄຳບ່າຍ: <b>${gState.hints}/3</b>`;
+    }
+
+    function makeMathQ() {
+      const ops = ['+', '-', '×', '÷', '%'];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      let a, b, ans, hint1, hint2;
+      if (op === '+') {
+        a = Math.floor(Math.random() * 50) + 1;
+        b = Math.floor(Math.random() * 50) + 1;
+        ans = a + b;
+        hint1 = `ລອງບວກຫຼັກໜ່ວຍກ່ອນ: ${a % 10} + ${b % 10}`;
+        hint2 = `ຄຳຕອບຢູ່ລະຫວ່າງ ${ans - 5} – ${ans + 5}`;
+      } else if (op === '-') {
+        a = Math.floor(Math.random() * 60) + 15;
+        b = Math.floor(Math.random() * a);
+        ans = a - b;
+        hint1 = `ຄຳຕອບໜ້ອຍກວ່າ ${a}`;
+        hint2 = `ຄຳຕອບຢູ່ລະຫວ່າງ ${Math.max(0, ans - 5)} – ${ans + 5}`;
+      } else if (op === '×') {
+        a = Math.floor(Math.random() * 12) + 2;
+        b = Math.floor(Math.random() * 12) + 2;
+        ans = a * b;
+        hint1 = `ຄຳຕອບເປັນເລກ ${ans % 2 === 0 ? 'ຄູ່' : 'ຄີກ'}`;
+        hint2 = `ຄຳຕອບຢູ່ລະຫວ່າງ ${ans - 6} – ${ans + 6}`;
+      } else if (op === '÷') {
+        b = Math.floor(Math.random() * 10) + 2;
+        ans = Math.floor(Math.random() * 12) + 1;
+        a = b * ans;
+        hint1 = `${b} × ? = ${a}`;
+        hint2 = `ຄຳຕອບຢູ່ລະຫວ່າງ ${Math.max(1, ans - 2)} – ${ans + 2}`;
+      } else {
+        b = Math.floor(Math.random() * 9) + 3;
+        a = Math.floor(Math.random() * 40) + b;
+        ans = a % b;
+        hint1 = `ຫານເອົາເສດຈາກ ${a} ÷ ${b}`;
+        hint2 = `ເສດຕ້ອງນ້ອຍກວ່າ ${b}`;
+      }
+      const set = new Set([ans]);
+      while (set.size < 4) {
+        const d = Math.floor(Math.random() * 9) - 4;
+        const cand = ans + (d === 0 ? 5 : d);
+        if (cand >= 0) set.add(cand);
+      }
+      const opts = shuffle([...set]);
+      return { text: `${a} ${op} ${b} = ?`, ans, opts, hint1, hint2 };
+    }
+
+    function initMath() {
+      gState.mQ = makeMathQ();
+      gState.mHints = 0;
+      gState.mDone = false;
+      $('#gameBody').innerHTML = `
+        <h2 style="margin-top:0">ຄິດເລກໄວ <span class="best-pill">ສູງສຸດ: ${best.math}</span></h2>
+        <p id="mScore">ຄະແນນສະສົມ: <b>${gState.mathScore}</b> · ຄຳບ່າຍ: <b>0/3</b></p>
+        <div style="font-size:2.2rem;text-align:center;margin:16px 0;color:#c6ff4a">${gState.mQ.text}</div>
+        <div class="choices-grid" id="mChoices">
+          ${gState.mQ.opts.map(v => `<button onclick="pickMath(this,${v})">${v}</button>`).join('')}
+        </div>
+        <div>
+          <button class="warn" onclick="mathHint()">ຂໍຄຳບ່າຍ (3 ຄັ້ງ)</button>
+          <button class="alt" onclick="initMath()">ຂໍ້ຕໍ່ໄປ</button>
+        </div>
+        <div id="mHint" class="hint-box" hidden></div>
+        <p id="mMsg" class="msg-box"></p>`;
+    }
+
+    function pickMath(btn, val) {
+      if (!gState.mQ || gState.mDone) return;
+      if (val === gState.mQ.ans) {
+        gState.mDone = true;
+        btn.classList.add('right');
+        gState.mathScore++;
+        if (gState.mathScore > best.math) { best.math = gState.mathScore; saveBest(); }
+        $('#mMsg').textContent = '🎉 ຖືກຕ້ອງ! +1 ຄະແນນ';
+        $('#mScore').innerHTML = `ຄະແນນສະສົມ: <b>${gState.mathScore}</b> · ຄຳບ່າຍ: <b>${gState.mHints}/3</b>`;
+        setTimeout(initMath, 650);
+      } else {
+        btn.classList.add('wrong');
+        $('#mMsg').textContent = '❌ ຍັງບໍ່ຖືກ ລອງເລືອກຂໍ້ອື່ນ ຫຼື ກົດຂໍຄຳບ່າຍ';
+      }
+    }
+
+    function mathHint() {
+      if (gState.mDone || gState.mHints >= 3) return;
+      gState.mHints++;
+      const q = gState.mQ;
+      const box = $('#mHint');
+      box.hidden = false;
+      if (gState.mHints === 1) box.textContent = `ຄຳບ່າຍ 1/3: ${q.hint1}`;
+      else if (gState.mHints === 2) box.textContent = `ຄຳບ່າຍ 2/3: ${q.hint2}`;
+      else {
+        gState.mDone = true;
+        box.textContent = `ຄຳບ່າຍ 3/3 (ສະເລ່ຍ): ຄຳຕອບແມ່ນ ${q.ans}`;
+      }
+      $('#mScore').innerHTML = `ຄະແນນສະສົມ: <b>${gState.mathScore}</b> · ຄຳບ່າຍ: <b>${gState.mHints}/3</b>`;
+    }
+
+    /* ເສັງທົດລອງ (Some / Any / Much / Many / A / An) */
+    const PRACTICE_QS = [
+      { q: 'I have ___ water.', ans: 'some', opts: ['some', 'any', 'many', 'a'], h1: 'ປະໂຫຍກບອກເລົ່າ ໃຊ້ກັບນາມນັບບໍ່ໄດ້', h2: 'ຂຶ້ນຕົ້ນດ້ວຍຕົວ s' },
+      { q: 'She does not have ___ apples.', ans: 'any', opts: ['some', 'any', 'much', 'an'], h1: 'ປະໂຫຍກປະຕິເສດ (not)', h2: 'ຂຶ້ນຕົ້ນດ້ວຍຕົວ a (3 ຕົວອັກສອນ)' },
+      { q: 'Do you have ___ pens?', ans: 'any', opts: ['some', 'any', 'much', 'a'], h1: 'ປະໂຫຍກຄຳຖາມ', h2: 'ໃຊ້ any ຫຼື some? ເປັນຄຳຖາມທົ່ວໄປ' },
+      { q: 'How ___ books do you have?', ans: 'many', opts: ['much', 'many', 'some', 'a'], h1: 'books ເປັນນາມນັບໄດ້ຫຼາຍອັນ', h2: 'ຂຶ້ນຕົ້ນດ້ວຍ m (4 ຕົວອັກສອນ)' },
+      { q: 'How ___ milk do you drink?', ans: 'much', opts: ['much', 'many', 'any', 'an'], h1: 'milk (ນົມ) ເປັນນາມນັບບໍ່ໄດ້', h2: 'ໃຊ້ຖາມປະລິມານ (much / many)' },
+      { q: 'This is ___ apple.', ans: 'an', opts: ['a', 'an', 'some', 'many'], h1: 'apple ຂຶ້ນຕົ້ນດ້ວຍສະຫຼະ (a)', h2: 'ຕ້ອງໃຊ້ a ຫຼື an ນຳໜ້າສະຫຼະ' },
+      { q: 'I see ___ dog.', ans: 'a', opts: ['a', 'an', 'much', 'any'], h1: 'dog ຂຶ້ນຕົ້ນດ້ວຍພະຍັນຊະນະ (d)', h2: 'ມີພຽງ 1 ຕົວອັກສອນ' },
+      { q: 'There are ___ chairs in the room.', ans: 'some', opts: ['some', 'any', 'much', 'a'], h1: 'ປະໂຫຍກບອກເລົ່າ ມີຕັ່ງຫຼາຍອັນ', h2: 'ແປວ່າ ຈຳນວນໜຶ່ງ' },
+      { q: 'How ___ rice do we need?', ans: 'much', opts: ['much', 'many', 'a', 'an'], h1: 'rice (ເຂົ້າ) ນັບບໍ່ໄດ້', h2: 'How ___ ໃຊ້ກັບນາມນັບບໍ່ໄດ້' },
+      { q: 'He ate ___ egg.', ans: 'an', opts: ['a', 'an', 'some', 'much'], h1: 'egg ຂຶ້ນຕົ້ນດ້ວຍສະຫຼະ (e)', h2: 'a ຫຼື an?' },
+      { q: 'We need ___ bananas.', ans: 'some', opts: ['some', 'any', 'much', 'an'], h1: 'ປະໂຫຍກບອກເລົ່າ', h2: 'bananas ມີ s (ຫຼາຍໜ່ວຍ)' },
+      { q: 'How ___ dogs are there?', ans: 'many', opts: ['much', 'many', 'a', 'an'], h1: 'dogs ເປັນນາມນັບໄດ້', h2: 'How ___ ຖາມຈຳນວນນັບໄດ້' }
+    ];
+    let pState = { idx: 0, score: 0, hints: 0, done: false, timer: null };
+
+    function practice() {
+      clearNav();
+      clearTimeout(pState.timer);
+      app.className = '';
+      pState = { idx: 0, score: 0, hints: 0, done: false, timer: null };
+      renderPractice();
+    }
+
+    function renderPractice() {
+      clearTimeout(pState.timer);
+      if (pState.idx >= PRACTICE_QS.length) {
+        if (pState.score > best.practice) { best.practice = pState.score; saveBest(); }
+        app.innerHTML = `
+          <h1>ເສັງທົດລອງສຳເລັດ</h1>
+          <div class="box cert">
+            <h2>ຄະແນນ ${pState.score} / ${PRACTICE_QS.length}</h2>
+            <p><span class="best-pill">ສູງສຸດ: ${best.practice}/${PRACTICE_QS.length}</span></p>
+            <p>${pState.score >= 8 ? 'ເກັ່ງຫຼາຍ! ພ້ອມເສັງຈິງແລ້ວ' : 'ລອງຝຶກອີກຮອບເດີ້!'}</p>
+          </div>
+          <button class="ok" onclick="practice()">ທົດລອງອີກຮອບ</button>
+          <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>`;
+        return;
+      }
+      const q = PRACTICE_QS[pState.idx];
+      pState.hints = 0;
+      pState.done = false;
+      app.innerHTML = `
+        <h1>ເສັງທົດລອງ <span class="best-pill">ສູງສຸດ: ${best.practice}/${PRACTICE_QS.length}</span></h1>
+        <div class="box">
+          <p id="pInfo">ຂໍ້ທີ <b>${pState.idx + 1}/${PRACTICE_QS.length}</b> · ຄະແນນ: <b>${pState.score}</b> · ຄຳບ່າຍ: <b>0/3</b></p>
+          <div class="q-head" style="align-items:center;margin:14px 0">
+            <div style="font-size:1.5rem;color:#c6ff4a">${esc(q.q)}</div>
+            <button type="button" class="tts-btn" title="ຟັງສຽງ" onclick="speak(PRACTICE_QS[pState.idx].q)">🔊 ຟັງ</button>
+          </div>
+          <div class="choices-grid" id="pChoices">
+            ${q.opts.map(o => `<button onclick="pickPractice(this,'${o}')">${o}</button>`).join('')}
+          </div>
+          <div>
+            <button class="warn" onclick="practiceHint()">ຂໍຄຳບ່າຍ (3 ຄັ້ງ)</button>
+            <button class="alt" onclick="nextPractice()">ຂໍ້ຕໍ່ໄປ</button>
+            <button class="alt" onclick="home()">ກັບໜ້າຫຼັກ</button>
+          </div>
+          <div id="pHint" class="hint-box" hidden></div>
+          <p id="pMsg" class="msg-box"></p>
+        </div>`;
+    }
+
+    function pickPractice(btn, val) {
+      if (pState.done) return;
+      const q = PRACTICE_QS[pState.idx];
+      if (val === q.ans) {
+        btn.classList.add('right');
+        pState.done = true;
+        pState.score++;
+        removeWrong(q.q);
+        $('#pMsg').textContent = '🎉 ຖືກຕ້ອງ! +1 ຄະແນນ';
+        $('#pInfo').innerHTML = `ຂໍ້ທີ <b>${pState.idx + 1}/${PRACTICE_QS.length}</b> · ຄະແນນ: <b>${pState.score}</b> · ຄຳບ່າຍ: <b>${pState.hints}/3</b>`;
+        pState.timer = setTimeout(nextPractice, 700);
+      } else {
+        btn.classList.add('wrong');
+        addWrong(q.q, q.ans);
+        $('#pMsg').textContent = '❌ ຍັງບໍ່ຖືກ ລອງກົດຂໍຄຳບ່າຍ ຫຼື ເລືອກຂໍ້ອື່ນ';
+      }
+    }
+
+    function practiceHint() {
+      if (pState.done || pState.hints >= 3) return;
+      pState.hints++;
+      const q = PRACTICE_QS[pState.idx];
+      const box = $('#pHint');
+      box.hidden = false;
+      if (pState.hints === 1) box.textContent = `ຄຳບ່າຍ 1/3: ${q.h1}`;
+      else if (pState.hints === 2) box.textContent = `ຄຳບ່າຍ 2/3: ${q.h2}`;
+      else {
+        pState.done = true;
+        box.textContent = `ຄຳບ່າຍ 3/3 (ສະເລ່ຍ): ຄຳຕອບແມ່ນ "${q.ans}"`;
+      }
+      $('#pInfo').innerHTML = `ຂໍ້ທີ <b>${pState.idx + 1}/${PRACTICE_QS.length}</b> · ຄະແນນ: <b>${pState.score}</b> · ຄຳບ່າຍ: <b>${pState.hints}/3</b>`;
+    }
+
+    function nextPractice() {
+      clearTimeout(pState.timer);
+      pState.idx++;
+      renderPractice();
+    }
+
+    /* ແອັດມິນ */
+    function login() {
+      clearNav();
+      app.innerHTML = `
+        <h1>ແອັດມິນ</h1>
+        <div class="box">
+          <input id="p" type="password" placeholder="ລະຫັດຜ່ານ">
+          <p id="lMsg" class="msg-box" hidden></p>
+          <button onclick="doLogin()">ເຂົ້າສູ່ລະບົບ</button>
+          <button class="alt" onclick="home()">ກັບຄືນ</button>
+        </div>`;
+    }
+    function doLogin() {
+      if ($('#p').value === cfg.pass) admin();
+      else { const m = $('#lMsg'); m.hidden = false; m.textContent = 'ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ'; }
+    }
+    function admin() {
+      app.innerHTML = `
+        <h1>ແອັດມິນ</h1>
+        <button onclick="scores()">ຜົນຄະແນນ</button>
+        <button onclick="edit('A')">ຄັງຂໍ້ສອບ</button>
+        <button onclick="settings()">ຕັ້ງຄ່າ</button>
+        <button class="alt" onclick="home()">ອອກ</button>
+        <div id="v"></div>`;
+      scores();
+    }
+
+    /* ຜົນຄະແນນ + ສະເລ່ຍ + 5 ຂໍ້ຜິດຫຼາຍສຸດ */
+    function renderScoresRows() {
+      const q = ($('#scoreSearch')?.value || '').trim().toLowerCase();
+      const rows = results().filter(r => {
+        if (!q) return true;
+        return `${r.code} ${r.name} ${r.room} ${r.set}`.toLowerCase().includes(q);
+      });
+      $('#scoresBody').innerHTML = rows.length
+        ? rows.map(r => {
+            const pct = r.pct ?? (r.total ? Math.round((r.score / r.total) * 100) : 0);
+            const gr = r.grade || getGrade(pct);
+            return `<tr>${[r.code, r.name, r.room, r.set, `${r.score}/${r.total} (${gr})`, r.sw, r.time].map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
+          }).join('')
+        : '<tr><td colspan="7">ບໍ່ພົບຂໍ້ມູນ</td></tr>';
+    }
+    function scores() {
+      const all = results();
+      const avg = all.length
+        ? Math.round(all.reduce((s, r) => s + (r.total ? (r.score / r.total) * 100 : 0), 0) / all.length)
+        : 0;
+      const freq = {};
+      all.forEach(r => (r.wrongQs || []).forEach(q => { freq[q] = (freq[q] || 0) + 1; }));
+      const topWrong = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      $('#v').innerHTML = `
+        <div class="stats" style="margin-top:10px">
+          <div class="box"><b>${all.length}</b>ຈຳນວນຜູ້ສອບ</div>
+          <div class="box"><b>${avg}%</b>ຄະແນນສະເລ່ຍ</div>
+        </div>
+        ${topWrong.length ? `
+          <div class="box">
+            <h3 style="margin-top:0;color:#ff5d73">5 ຂໍ້ທີ່ຜິດຫຼາຍສຸດ</h3>
+            ${topWrong.map(([q, c], i) => `<div class="review-item"><b>${i + 1}.</b> ${esc(q)} <span class="best-pill">ຜິດ ${c} ຄັ້ງ</span></div>`).join('')}
+          </div>` : ''}
+        <div class="box">
+          <label>ຄົ້ນຫາຜົນຄະແນນ (ຊື່ / ລະຫັດ EXAM-XXXX / ຫ້ອງ / ຊຸດ)
+            <input id="scoreSearch" placeholder="ພິມເພື່ອຄົ້ນຫາ..." oninput="renderScoresRows()">
+          </label>
+        </div>
+        <div class="box scroll">
+          <table>
+            <thead><tr><th>ລະຫັດ</th><th>ຊື່</th><th>ຫ້ອງ</th><th>ຊຸດ</th><th>ຄະແນນ</th><th>ສະຫຼັບແທັບ</th><th>ເວລາ</th></tr></thead>
+            <tbody id="scoresBody"></tbody>
+          </table>
+        </div>
+        <button onclick="csv()">Export CSV</button>
+        <button class="del" onclick="if(confirm('ຢືນຢັນລ້າງຜົນຄະແນນທັງໝົດບໍ່?')){save('exam_res_v8',[]);scores();}">ລ້າງຂໍ້ມູນ</button>`;
+      renderScoresRows();
+    }
+    function csv() {
+      const cell = x => { x = String(x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+      const rows = [['code', 'name', 'room', 'set', 'score', 'total', 'grade', 'switches', 'time'], ...results().map(r => [r.code, r.name, r.room, r.set, r.score, r.total, r.grade || '', r.sw, r.time])];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join()).join('\n')], { type: 'text/csv' }));
+      a.download = 'exam-results-class5.csv';
+      a.click();
+    }
+    function edit(s) {
+      $('#v').innerHTML = `
+        <div class="box">
+          ${['A', 'B', 'C'].map(x => `<button onclick="edit('${x}')">SET ${x}</button>`).join('')}
+          <p>SET ${s}: ${bank[s].length} ຂໍ້ (ຮູບແບບ: ຄຳຖາມ | ຄຳຕອບ)</p>
+          <textarea id="bk" rows="16" wrap="off">${esc(bank[s].map(q => q.join(' | ')).join('\n'))}</textarea>
+          <p id="eMsg" class="msg-box" hidden></p>
+          <button class="ok" onclick="saveSet('${s}')">ບັນທຶກ SET ${s}</button>
+          <button class="del" onclick="if(confirm('ຢືນຢັນຣີເຊັດຄຳຖາມ SET ${s} ກັບເປັນຄ່າເລີ່ມຕົ້ນບໍ່?')){bank['${s}']=defaults()['${s}'];save('exam_bank_v8',bank);edit('${s}');}">ຣີເຊັດ</button>
+        </div>`;
+    }
+    function saveSet(s) {
+      const q = $('#bk').value.split('\n').filter(l => l.trim()).map(l => l.split('|').map(x => x.trim()));
+      const bad = q.findIndex(x => x.length !== 2 || !x[0] || !x[1]);
+      const m = $('#eMsg');
+      m.hidden = false;
+      if (bad >= 0) { m.textContent = 'ຮູບແບບຜິດທີ່ຂໍ້ ' + (bad + 1); return; }
+      bank[s] = q;
+      save('exam_bank_v8', bank);
+      m.textContent = `ບັນທຶກແລ້ວ ${q.length} ຂໍ້`;
+    }
+    function settings() {
+      $('#v').innerHTML = `
+        <div class="box">
+          <label>ເວລາສອບ (ນາທີ)<input id="m" type="number" min="1" value="${cfg.min}"></label>
+          <label>ເກນຜ່ານ (%)<input id="ps" type="number" min="1" max="100" value="${cfg.passScore ?? 50}"></label>
+          <label>ລະຫັດຜ່ານແອັດມິນ<input id="pw" value="${esc(cfg.pass)}"></label>
+          <label>ສະຫຼັບແທັບໄດ້ສູງສຸດ<input id="mx" type="number" min="0" value="${cfg.max}"></label>
+          <label>ສະແດງຄະແນນຫຼັງສົ່ງ
+            <select id="sh">
+              <option value="1" ${cfg.show ? 'selected' : ''}>ເປີດ</option>
+              <option value="0" ${cfg.show ? '' : 'selected'}>ປິດ</option>
+            </select>
+          </label>
+          <p id="sMsg" class="msg-box" hidden></p>
+          <button class="ok" onclick="saveCfg()">ບັນທຶກການຕັ້ງຄ່າ</button>
+        </div>`;
+    }
+    function saveCfg() {
+      cfg = {
+        min: +$('#m').value || 90,
+        passScore: Math.min(100, Math.max(1, +$('#ps').value || 50)),
+        pass: $('#pw').value || cfg.pass,
+        max: Math.max(0, +$('#mx').value || 0),
+        show: $('#sh').value === '1'
+      };
+      save('exam_cfg_v7', cfg);
+      const m = $('#sMsg');
+      m.hidden = false;
+      m.textContent = 'ບັນທຶກການຕັ້ງຄ່າແລ້ວ';
+    }
+
+    /* ແຖບຄວາມຄືບໜ້າຕອນເຮັດຂໍ້ສອບ */
+    const prog = $('#prog');
+    function upd() {
+      const a = [...document.querySelectorAll('.an')];
+      prog.style.width = a.length ? 100 * a.filter(i => i.value.trim()).length / a.length + '%' : '0';
+    }
+    document.addEventListener('input', upd);
+    new MutationObserver(upd).observe(app, { childList: true });
+
+    home();
+  </script>
+</body>
+</html>
